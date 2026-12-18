@@ -41,7 +41,7 @@ export default async function Dashboard({ params }: PageProps<'/[locale]/dashboa
   return <div className="dx-o">
     <div className="dx-stats">
       <div><span>{t('Applications')}</span><CountUp value={apps.length} /><small>{t(`${interviews} at interview stage`)}</small></div>
-      <div><span>{t('New matches')}</span><CountUp value={queue} /><Link href="/dashboard/discover">{t('Open Discover')}</Link></div>
+      <div><span>{t('New matches')}</span><CountUp value={queue} />{cvs.length ? <Link href="/dashboard/discover">{t('Open Discover')}</Link> : <Link href="/upload-cv?next=/dashboard/discover">{t('Upload your CV to see them')}</Link>}</div>
       <div><span>{t('Active services')}</span><b className="num">{services}</b><Link href="/dashboard/orders">{t('View services')}</Link></div>
       <div><span>{t('CV tailoring credits')}</span><CountUp value={credits} /><Link href="/dashboard/cv-tools">{t('Open CV tools')}</Link></div>
     </div>
