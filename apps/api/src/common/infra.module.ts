@@ -13,7 +13,7 @@ import { OutboxService } from './outbox.service.js';
   providers: [
     { provide: 'PG', useFactory: () => createDb(config().DATABASE_URL) },
     { provide: DB, useFactory: (pg: { db: Db }) => pg.db, inject: ['PG'] },
-    { provide: REDIS, useFactory: () => new Redis(config().REDIS_URL, { maxRetriesPerRequest: null, lazyConnect: false }) },
+    { provide: REDIS, useFactory: () => new Redis(config().REDIS_URL, { maxRetriesPerRequest: null, lazyConnect: config().RATE_LIMIT_STORE === 'postgres' && config().QUEUES_INLINE === '1' }) },
     AuditService, RateLimiter, QueueService, OutboxService,
   ],
   exports: [DB, REDIS, AuditService, RateLimiter, QueueService, OutboxService, 'PG'],

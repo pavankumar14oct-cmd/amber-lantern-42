@@ -39,6 +39,7 @@ const Env = z.object({
   GOOGLE_TOKEN_URL: z.string().url().default('https://oauth2.googleapis.com/token'),
   GOOGLE_JWKS_URL: z.string().url().default('https://www.googleapis.com/oauth2/v3/certs'),
   GOOGLE_ISSUER: z.string().default('https://accounts.google.com'),
+  RATE_LIMIT_STORE: z.enum(['redis', 'postgres']).default('redis'), // postgres + QUEUES_INLINE=1 = no Redis needed
   QUEUES_INLINE: z.enum(['0', '1']).default('0'), // 1 = run queued jobs in-process (tests, local without Redis)
 });
 export type Config = z.infer<typeof Env>;
