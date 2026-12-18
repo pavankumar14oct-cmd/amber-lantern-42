@@ -12,6 +12,8 @@ export const AR_DASH: Record<string, string> = {
   'Where each application is now. Pick a stage to see only those.': 'مرحلة كل طلب الآن. اختر مرحلة لعرض طلباتها فقط.',
   'Closed': 'مغلقة',
   'Show less': 'عرض أقل',
+  'No applications yet': 'لا توجد طلبات بعد',
+  'Apply to a role and follow it here, from applied to offer.': 'تقدّم إلى وظيفة وتابعها هنا، من التقديم حتى العرض.',
   'No applications at this stage.': 'لا توجد طلبات في هذه المرحلة.',
   'Fill the gaps so employers see the full picture.': 'أكمل الناقص ليرى أصحاب العمل الصورة كاملة.',
   'Your profile is complete.': 'ملفك مكتمل.',

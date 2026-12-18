@@ -60,7 +60,7 @@ export default async function Dashboard({ params }: PageProps<'/[locale]/dashboa
       </section>
     </div>
 
-    <section className="d-card"><div className="d-h"><h2>{t('Application status')}</h2><Link href="/jobs">{t('Find more roles →')}</Link></div><Tracker apps={apps} /></section>
+    <section className="d-card dx-track"><div className="d-h"><h2>{t('Application status')}</h2><Link href="/jobs">{t('Find more roles →')}</Link></div><Tracker apps={apps} /></section>
 
     <div className="dx-two">
       <section className="d-card"><div className="d-h"><h2>{t('Recommended for you')}</h2><span className="small">{t('Based on your profile and your swipes')}</span></div>
