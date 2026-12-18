@@ -9,6 +9,7 @@ import { makeT } from '@/lib/t';
 import { Mark } from '@/components/jobs';
 
 const THRESHOLD = 110; // px of drag that commits a swipe
+const FLICK = 40; // a quick flick commits sooner, but not for less than this
 const UNDO_MS = 5000; // a right swipe waits this long before applying, so it can be undone
 
 type Toast = { id: number; kind: 'pass' | 'like' | 'auto'; job: DeckJob; left: number; at?: number; n?: number; more?: number };
@@ -266,7 +267,7 @@ function SwipeCard({ job, depth, t, locale, fly, enter, onDecide, guest }: { job
   const [arriving, setArriving] = useState(enter !== 0);
   useEffect(() => { if (!arriving) return; const id = requestAnimationFrame(() => requestAnimationFrame(() => setArriving(false))); return () => cancelAnimationFrame(id); }, [arriving]);
   const ref = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x0: number; y0: number; t0: number; id: number } | null>(null);
+  const drag = useRef<{ x0: number; y0: number; t0: number; id: number; side?: boolean } | null>(null); // side: set once the drag has a direction
   const [dx, setDx] = useState(0); const [dy, setDy] = useState(0); const [dragging, setDragging] = useState(false);
   const top = depth === 0;
 
@@ -275,14 +276,19 @@ function SwipeCard({ job, depth, t, locale, fly, enter, onDecide, guest }: { job
     drag.current = { x0: e.clientX, y0: e.clientY, t0: performance.now(), id: e.pointerId };
     ref.current?.setPointerCapture(e.pointerId); setDragging(true);
   };
-  const onMove = (e: React.PointerEvent) => { const d = drag.current; if (!d || d.id !== e.pointerId) return; setDx(e.clientX - d.x0); setDy((e.clientY - d.y0) * 0.35); };
+  const onMove = (e: React.PointerEvent) => { const d = drag.current; if (!d || d.id !== e.pointerId) return;
+    const x = e.clientX - d.x0, y = e.clientY - d.y0;
+    // The first few pixels decide what this is. Mostly up or down is scrolling, so the card stays put.
+    if (d.side === undefined) { if (Math.hypot(x, y) < 8) return; d.side = Math.abs(x) > Math.abs(y); }
+    if (d.side) { setDx(x); setDy(y * 0.35); }
+  };
+  // A phone that starts scrolling the page cancels the touch. That is never a choice, and its position reads as 0.
+  const letGo = () => { drag.current = null; setDragging(false); setDx(0); setDy(0); };
   const onUp = (e: React.PointerEvent) => {
-    const d = drag.current; if (!d) return; drag.current = null; setDragging(false);
-    const v = (e.clientX - d.x0) / Math.max(1, performance.now() - d.t0); // px per ms
-    const x = e.clientX - d.x0;
-    if (x > THRESHOLD || v > 0.65) { setDx(0); setDy(0); onDecide(1); return; }
-    if (x < -THRESHOLD || v < -0.65) { setDx(0); setDy(0); onDecide(-1); return; }
-    setDx(0); setDy(0);
+    const d = drag.current; if (!d) return; letGo();
+    const x = e.clientX - d.x0, v = x / Math.max(1, performance.now() - d.t0); // px per ms
+    if (!d.side || Math.abs(x) <= Math.abs(e.clientY - d.y0)) return;
+    if (Math.abs(x) > THRESHOLD || (Math.abs(v) > 0.65 && Math.abs(x) > FLICK)) onDecide(x > 0 ? 1 : -1);
   };
 
   const p = Math.max(-1, Math.min(1, dx / THRESHOLD));
@@ -296,7 +302,7 @@ function SwipeCard({ job, depth, t, locale, fly, enter, onDecide, guest }: { job
   const glow = fly ? fly : p;
   const desc = locale === 'ar' && job.descriptionAr ? job.descriptionAr : job.description;
   const title = locale === 'ar' && job.titleAr ? job.titleAr : job.title;
-  return <div ref={ref} className={`dsc-card${top ? ' top' : ''}${top && dragging ? ' press' : ''}`} style={style} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onDragStart={(e) => e.preventDefault()}
+  return <div ref={ref} className={`dsc-card${top ? ' top' : ''}${top && dragging ? ' press' : ''}`} style={style} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={letGo} onDragStart={(e) => e.preventDefault()}
     aria-hidden={!top} tabIndex={top ? 0 : -1} aria-label={top ? `${title}, ${job.employer}` : undefined}>
     <span className="dsc-stamp like" style={{ opacity: Math.min(1, Math.max(0, glow) * 1.6) }}>{t('Apply')}</span>
     <span className="dsc-stamp pass" style={{ opacity: Math.min(1, Math.max(0, -glow) * 1.6) }}>{t('Pass')}</span>

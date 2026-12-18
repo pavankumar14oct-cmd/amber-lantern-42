@@ -54,7 +54,7 @@ export function sampleJobs() {
     const showPay = (i + x) % 6 !== 5;
     return { key: `${func.toLowerCase().replace(/[^a-z]+/g, '-')}-${i}`, func, title, level, city, country, employer, industry: a.industries[i % a.industries.length],
       remote: func === 'Technology' && i % 5 === 2, employmentType: i % 9 === 4 ? 'contract' : 'full-time',
-      salaryMin: showPay ? pay(lo) : null, salaryMax: showPay ? pay(hi) : null, currency: showPay ? currency : null, ageDays: (i * 3 + x * 2) % 24,
+      salaryMin: showPay ? pay(lo) : null, salaryMax: showPay ? pay(hi) : null, currency: showPay ? currency : null, ageDays: (i * 5 + x * 2) % 24,
       description: `${employer} is looking for a ${title} in ${city}.\n\nWhat you'll do\n${a.does.map((d) => `- ${d}`).join('\n')}\n\nWhat you bring\n${a.brings.map((d) => `- ${d}`).join('\n')}\n\n(Sample role for the demo environment.)` };
   }));
 }
