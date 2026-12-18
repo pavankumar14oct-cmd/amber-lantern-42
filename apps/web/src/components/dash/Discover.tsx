@@ -171,7 +171,7 @@ export function Discover({ initial, taste: initialTaste = NO_TASTE, home, guest 
   </div> : null;
   const empty = <div className="dsc-empty"><span className="dsc-empty-orb" aria-hidden />
     <h3>{t("You're all caught up")}</h3><p>{t('New roles arrive every day. We will line up the best ones for you.')}</p>
-    <Link className="btn btn-g btn-sm" href="/jobs">{t('Browse all jobs')}</Link></div>;
+    <Link className="btn btn-g btn-sm" href="/jobs">{t('Browse all jobs')}</Link>{!home && !guest && <Link className="linkish small" href="/dashboard/profile">{t('Change your job areas or countries')}</Link>}</div>;
   return <div className={home ? 'dsc dsc-home' : list ? 'dsc is-list' : 'dsc'}>
     <div className="dsc-stage">
       {!home && !guest && <div className="dsc-view" role="group" aria-label={t('View')}>

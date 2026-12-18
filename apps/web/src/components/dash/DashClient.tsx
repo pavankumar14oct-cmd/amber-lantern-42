@@ -25,13 +25,13 @@ export function Chips({ options, value, onChange, label }: { options: [string, s
 
 export function ProfileForm({ p, onSaved, compact }: { p: Profile; onSaved?: () => void; compact?: boolean }) {
   const { t } = useTT(); const toast = useToast(); const router = useRouter();
-  const [f, setF] = useState({ fullName: p.fullName ?? '', phone: p.phone ?? '', headline: p.headline ?? '', yearsExperience: p.yearsExperience?.toString() ?? '', level: p.level ?? '', func: p.func ?? '', currentCity: p.currentCity ?? '', noticePeriod: p.noticePeriod ?? '', linkedinUrl: p.linkedinUrl ?? '', targetCountries: p.targetCountries });
+  const [f, setF] = useState({ fullName: p.fullName ?? '', phone: p.phone ?? '', headline: p.headline ?? '', yearsExperience: p.yearsExperience?.toString() ?? '', level: p.level ?? '', funcs: p.funcs, currentCity: p.currentCity ?? '', noticePeriod: p.noticePeriod ?? '', linkedinUrl: p.linkedinUrl ?? '', targetCountries: p.targetCountries });
   const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
   const s = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   const n = (v: string) => (v.trim() ? v.trim() : null);
   async function save(e?: React.FormEvent) {
     e?.preventDefault(); setBusy(true); setErr('');
-    const body: Record<string, unknown> = { fullName: f.fullName.trim(), phone: n(f.phone), headline: n(f.headline), yearsExperience: f.yearsExperience ? Number(f.yearsExperience) : null, level: f.level || null, func: f.func || null, noticePeriod: f.noticePeriod || null, targetCountries: f.targetCountries };
+    const body: Record<string, unknown> = { fullName: f.fullName.trim(), phone: n(f.phone), headline: n(f.headline), yearsExperience: f.yearsExperience ? Number(f.yearsExperience) : null, level: f.level || null, funcs: f.funcs, noticePeriod: f.noticePeriod || null, targetCountries: f.targetCountries };
     if (!compact) Object.assign(body, { currentCity: n(f.currentCity), linkedinUrl: n(f.linkedinUrl) });
     const r = await patch('/me/profile', body); setBusy(false);
     if (!r.ok) { setErr(r.data?.issues ? t('Check the highlighted fields.') + ' ' + Object.keys(r.data.issues).join(', ') : t(errorText(r.error))); return; }
@@ -41,7 +41,7 @@ export function ProfileForm({ p, onSaved, compact }: { p: Profile; onSaved?: () 
   return <form onSubmit={save} className="stack" noValidate>
     {!compact && <div className="two"><div className="fld"><label htmlFor="pf1">{t('Full name')}</label><input id="pf1" value={f.fullName} onChange={s('fullName')} autoComplete="name" /></div><div className="fld"><label htmlFor="pf2">{t('Phone')} <em>{t('(optional)')}</em></label><input id="pf2" type="tel" dir="ltr" value={f.phone} onChange={s('phone')} autoComplete="tel" placeholder="+971 50 123 4567" /></div></div>}
     {!compact && <div className="fld"><label htmlFor="pf3">{t('Headline')}</label><input id="pf3" value={f.headline} onChange={s('headline')} placeholder={t('e.g. Head of Finance, FP&A and IFRS')} maxLength={160} /></div>}
-    <Chips label="Which function?" options={FUNCS.map((x) => [x, x])} value={f.func ? [f.func] : []} onChange={(v) => setF({ ...f, func: v.filter((x) => x !== f.func)[0] ?? '' })} />
+    <Chips label="Which job areas? Pick as many as you like." options={FUNCS.map((x) => [x, x])} value={f.funcs} onChange={(v) => setF({ ...f, funcs: v })} />
     <Chips label="Where would you work?" options={COUNTRIES.map((c) => [c, COUNTRY_LABEL[c]])} value={f.targetCountries} onChange={(v) => setF({ ...f, targetCountries: v })} />
     <div className="two">
       <div className="fld"><label htmlFor="pf4">{t('Level')}</label><select id="pf4" value={f.level} onChange={s('level')}><option value="">{t('Choose')}</option>{Object.entries(LEVEL_LABEL).reverse().map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select></div>

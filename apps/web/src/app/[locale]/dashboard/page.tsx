@@ -12,7 +12,7 @@ import { getProfile, getQueue, getResumes } from '@/lib/dash.server';
 
 type Need = { key: string; href: string; title: string; sub: string };
 // Only function, level and country feed the match score, so only those promise better matches.
-const WHY: Record<string, string> = { 'Upload your CV': 'So employers can see your experience', 'Choose your level': 'Improves your matches', 'Choose your function': 'Improves your matches', 'Choose target countries': 'Improves your matches', 'Add a phone number': 'So employers can reach you' };
+const WHY: Record<string, string> = { 'Upload your CV': 'So employers can see your experience', 'Choose your level': 'Improves your matches', 'Choose your job areas': 'Improves your matches', 'Choose target countries': 'Improves your matches', 'Add a phone number': 'So employers can reach you' };
 const profileHref = (todo: string) => (todo === 'Upload your CV' ? '/upload-cv' : '/dashboard/profile');
 
 export const metadata = { title: 'My Dashboard' };
@@ -28,7 +28,7 @@ export default async function Dashboard({ params }: PageProps<'/[locale]/dashboa
   const credits = active.filter((e) => e.kind === 'ai_cv_tailoring').reduce((n, e) => n + ((e.quotaTotal ?? 0) - e.quotaUsed), 0);
   const interviews = apps.filter((a) => a.status === 'interview').length;
   const services = new Set(active.filter((e) => e.kind !== 'ai_cv_tailoring').map((e) => e.kind)).size;
-  const match = [p.headline, p.level && LEVEL_LABEL[p.level], p.func, p.targetCountries.length ? p.targetCountries.map((c) => t(COUNTRY_LABEL[c])).join(locale === 'ar' ? '، ' : ', ') : 'Open to all GCC'].filter(Boolean) as string[];
+  const match = [p.headline, p.level && LEVEL_LABEL[p.level], ...p.funcs, p.targetCountries.length ? p.targetCountries.map((c) => t(COUNTRY_LABEL[c])).join(locale === 'ar' ? '، ' : ', ') : 'Open to all GCC'].filter(Boolean) as string[];
 
   // What only the seeker can move forward, most urgent first.
   const needs: Need[] = [

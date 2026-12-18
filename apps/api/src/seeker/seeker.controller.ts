@@ -15,6 +15,7 @@ const ProfilePatch = z.object({
   yearsExperience: z.number().int().min(0).max(60).nullable(),
   level: z.enum(['entry', 'mid', 'senior', 'leadership']).nullable(),
   func: z.string().max(60).nullable(),
+  funcs: z.array(z.string().trim().min(1).max(60)).max(20).transform((x) => [...new Set(x)]),
   industry: z.string().max(60).nullable(),
   currentCity: z.string().max(80).nullable(),
   currentCountry: z.string().length(2).toUpperCase().nullable(),

@@ -125,6 +125,27 @@ test('match list: only roles at or above the minimum, best first, with every sco
   assert.equal((await s.get('/me/matches?min=120')).status, 400);
 });
 
+test('chosen job areas and countries decide what is shown: several areas at once, nothing from outside, everywhere the deck feeds', async () => {
+  const s = await seeker(ctx.base); await uploadCv(s);
+  await seedJob(ctx, { id: 'tech-1', title: 'Cloud Engineer', func: 'Technology', city: 'Dubai', country: 'AE', level: 'mid' });
+  await seedJob(ctx, { id: 'nurse-1', title: 'Staff Nurse', func: 'Healthcare', city: 'Dubai', country: 'AE', level: 'mid' });
+  const areas = async (path = '/me/discover?limit=30') => { const b = (await s.get(path)).body; return [...new Set((b.jobs ?? b).map((j: { func: string }) => j.func))].sort(); };
+  assert.ok((await areas()).length > 2, 'nothing chosen: everything');
+  let p = (await s.patch('/me/profile', { funcs: ['Technology'] })).body;
+  assert.deepEqual(p.funcs, ['Technology']); assert.equal(p.func, 'Technology');
+  assert.deepEqual(await areas(), ['Technology']);
+  assert.deepEqual(await areas('/me/recommendations?limit=10'), ['Technology']);
+  p = (await s.patch('/me/profile', { funcs: ['Technology', 'Engineering', 'Technology'] })).body;
+  assert.deepEqual(p.funcs, ['Technology', 'Engineering']);
+  assert.deepEqual(await areas(), ['Engineering', 'Technology']);
+  await s.patch('/me/profile', { targetCountries: ['AE'] });
+  assert.deepEqual(await areas(), ['Technology'], 'the engineering roles are in Saudi Arabia');
+  const r = await s.post('/me/discover/auto-apply', { min: 0 });
+  assert.deepEqual(r.body.applied, ['tech-1'], 'apply to all never leaves the chosen areas');
+  p = (await s.patch('/me/profile', { func: 'Finance' })).body;
+  assert.deepEqual(p.funcs, ['Finance'], 'the older single field still works');
+});
+
 test('deck min filter and auto-apply: only roles at or above the bar, applied like a right swipe; needs a CV and a real bar', async () => {
   const s = await seeker(ctx.base);
   assert.equal((await s.post('/me/discover/auto-apply', { min: 80 })).status, 409, 'no CV yet');

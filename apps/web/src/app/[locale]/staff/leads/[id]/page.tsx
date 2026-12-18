@@ -11,7 +11,7 @@ import { EntGrant, EntRevoke, LeadStatus, NoteForm } from '@/components/staff/St
 export const metadata = { title: 'Lead' };
 interface LeadDetail {
   id: string; userId: string | null; emailNorm: string; phoneNorm: string | null; name: string | null; source: string; status: string; ownerId: string | null; createdAt: string;
-  profile: { headline: string | null; yearsExperience: number | null; level: string | null; func: string | null; currentCity: string | null; targetCountries: string[]; noticePeriod: string | null; linkedinUrl: string | null } | null;
+  profile: { headline: string | null; yearsExperience: number | null; level: string | null; funcs: string[]; currentCity: string | null; targetCountries: string[]; noticePeriod: string | null; linkedinUrl: string | null } | null;
   activities: { id: number; kind: string; actorId: string | null; body: Record<string, any>; createdAt: string }[];
   assignmentHistory: { id: number; fromOwner?: string | null; toOwner?: string | null; createdAt: string }[];
   applications: { id: string; status: string; via: string; createdAt: string; title: string; employer: string }[];
@@ -59,7 +59,7 @@ export default async function Page({ params }: PageProps<'/[locale]/staff/leads/
         {p && <div className="d-card"><div className="d-h"><h2>Profile</h2></div>
           <dl className="kv">
             {p.headline && <><dt>Headline</dt><dd>{p.headline}</dd></>}
-            {p.func && <><dt>Function</dt><dd>{p.func}</dd></>}
+            {p.funcs.length > 0 && <><dt>Job areas</dt><dd>{p.funcs.join(', ')}</dd></>}
             {p.level && <><dt>Level</dt><dd>{LEVEL_LABEL[p.level]}</dd></>}
             {p.yearsExperience != null && <><dt>Experience</dt><dd>{p.yearsExperience} years</dd></>}
             {p.currentCity && <><dt>City</dt><dd>{p.currentCity}</dd></>}

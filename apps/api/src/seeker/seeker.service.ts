@@ -26,6 +26,9 @@ export class SeekerService implements OnModuleInit {
 
   async updateProfile(userId: string, patch: ProfilePatch) {
     const { locale, ...rest } = patch;
+    // `func` mirrors the first of `funcs`, whichever of the two was sent.
+    if (rest.funcs) rest.func = rest.funcs[0] ?? null;
+    else if (rest.func !== undefined) rest.funcs = rest.func ? [rest.func] : [];
     if (rest.defaultResumeId) await this.ownResume(userId, rest.defaultResumeId);
     if (locale) await this.db.update(users).set({ locale }).where(eq(users.id, userId));
     if (Object.keys(rest).length) await this.db.update(seekerProfiles).set({ ...rest, updatedAt: new Date() }).where(eq(seekerProfiles.userId, userId));

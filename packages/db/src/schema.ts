@@ -98,7 +98,10 @@ export const seekerProfiles = pgTable('seeker_profiles', {
   headline: text('headline'),
   yearsExperience: smallint('years_experience'),
   level: levelEnum('level'),
+  /** The first of `funcs`. Kept for older readers; `funcs` is the one to use. */
   func: text('func'),
+  /** Job areas the seeker wants. Empty means any. */
+  funcs: text('funcs').array().notNull().default(sql`'{}'`),
   industry: text('industry'),
   currentCity: text('current_city'),
   currentCountry: char('current_country', { length: 2 }),

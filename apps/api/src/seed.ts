@@ -5,6 +5,7 @@ import argon2 from 'argon2';
 import { eq, sql } from 'drizzle-orm';
 import { createDb, employers, jobs, servicePlans, users } from '@kc/db';
 import { PLAN_SEED } from './commerce/plans.seed.js';
+import { sampleJobs } from './seed.jobs.js';
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
@@ -48,7 +49,9 @@ if (process.argv.includes('--demo')) {
     ['Senior Manager – Marketing', 'Bapco', 'Dubai', 'Mid-Level', 1, [32, 40]], ['Country Head – HR', '', 'Riyadh', 'Leadership', 10, [70, 88]],
     ['VP – HR', 'Chalhoub Group', 'Manama', 'Senior Management', 1, [4.5, 5.8]], ['Finance Manager', 'Aramex', 'Dubai', 'Mid-Level', 1, [30, 38]],
   ];
-  const [emp] = await db.insert(employers).values({ name: 'Khaleej Careers demo employer', kind: 'internal' }).returning();
+  const DEMO = 'Khaleej Careers demo employer';
+  const [had] = await db.select().from(employers).where(eq(employers.name, DEMO)).limit(1);
+  const emp = had ?? (await db.insert(employers).values({ name: DEMO, kind: 'internal' }).returning())[0];
   let n = 0;
   for (const [i, [title, co, city, lvl, days, b]] of raw.entries()) {
     const [country, cur] = CITY[city]; const conf = !co; const f = fn(title);
@@ -58,6 +61,15 @@ if (process.argv.includes('--demo')) {
       city, country, remote: i % 5 === 0, level: LV[lvl], func: f, industry: IND[i % IND.length], employmentType: i % 7 === 3 ? 'contract' : 'full-time',
       salaryMonthlyMin: b ? Math.round(b[0] * 1000) : null, salaryMonthlyMax: b ? Math.round(b[1] * 1000) : null, salaryCurrency: b ? cur : null,
       description: desc, postedAt: new Date(Date.now() - days * 86400_000), expiresAt: new Date(Date.now() + 60 * 86400_000), status: 'live',
+    }).onConflictDoNothing().returning({ id: jobs.id });
+    n += r.length;
+  }
+  for (const j of sampleJobs()) {
+    const r = await db.insert(jobs).values({
+      id: `kc:demo-${j.key}`, origin: 'internal', employerId: emp.id, title: j.title, employer: j.employer, displayEmployer: j.employer,
+      city: j.city, country: j.country, remote: j.remote, level: j.level, func: j.func, industry: j.industry, employmentType: j.employmentType,
+      salaryMonthlyMin: j.salaryMin, salaryMonthlyMax: j.salaryMax, salaryCurrency: j.currency, description: j.description,
+      postedAt: new Date(Date.now() - j.ageDays * 86400_000 - n * 60_000), expiresAt: new Date(Date.now() + 60 * 86400_000), status: 'live',
     }).onConflictDoNothing().returning({ id: jobs.id });
     n += r.length;
   }

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, desc, eq, isNull, ne, notExists, or, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNull, ne, notExists, or, sql } from 'drizzle-orm';
 import { applications, jobSwipes, jobs, resumes, seekerProfiles, type Db } from '@kc/db';
 import { AppError, notFound } from '../common/errors.js';
 import { DB } from '../common/tokens.js';
@@ -40,11 +40,16 @@ const key = (k: Kind, v: string) => `${k}:${v.toLowerCase()}`;
 export class DiscoverService {
   constructor(@Inject(DB) private db: Db, private apps: ApplicationsService, private jobsSvc: JobsService) {}
 
-  /** Live jobs the seeker has neither swiped nor applied to, newest first. */
-  private candidates(userId: string, limit = 400) {
+  /**
+   * Live jobs the seeker has neither swiped nor applied to, newest first. The job areas and countries they chose are
+   * a promise, not a hint: roles outside them are left out, never just ranked lower. Nothing chosen means everything.
+   */
+  private candidates(userId: string, p: Awaited<ReturnType<DiscoverService['profile']>>, limit = 400) {
     return this.db.select({ ...PUBLIC, description: jobs.description, descriptionAr: jobs.descriptionAr })
       .from(jobs)
       .where(and(this.jobsSvc.liveFilter(),
+        p?.funcs.length ? inArray(sql`lower(${jobs.func})`, p.funcs.map((x) => x.toLowerCase())) : undefined,
+        p?.targetCountries.length ? inArray(jobs.country, p.targetCountries) : undefined,
         notExists(this.db.select({ x: sql`1` }).from(jobSwipes).where(and(eq(jobSwipes.userId, userId), eq(jobSwipes.jobId, jobs.id)))),
         notExists(this.db.select({ x: sql`1` }).from(applications).where(and(eq(applications.userId, userId), eq(applications.jobId, jobs.id))))))
       .orderBy(desc(jobs.postedAt)).limit(limit);
@@ -77,7 +82,8 @@ export class DiscoverService {
 
   private score(j: Card, p: Awaited<ReturnType<DiscoverService['profile']>>, weights: Map<string, number>) {
     const parts: { r: Reason; v: number }[] = [];
-    if (p?.func && p.func.toLowerCase() === j.func.toLowerCase()) parts.push({ r: { kind: 'func', value: j.func, from: 'profile' }, v: 1.5 });
+    const inArea = !!p?.funcs.some((x) => x.toLowerCase() === j.func.toLowerCase());
+    if (inArea) parts.push({ r: { kind: 'func', value: j.func, from: 'profile' }, v: 1.5 });
     if (p?.level && p.level === j.level) parts.push({ r: { kind: 'level', value: j.level, from: 'profile' }, v: 1 });
     if (j.country && p?.targetCountries?.includes(j.country)) parts.push({ r: { kind: 'country', value: j.country, from: 'profile' }, v: 1 });
     if (j.city && p?.currentCity && p.currentCity.toLowerCase() === j.city.toLowerCase()) parts.push({ r: { kind: 'city', value: j.city, from: 'profile' }, v: 0.5 });
@@ -96,14 +102,15 @@ export class DiscoverService {
     const seen = new Set<Kind>();
     const reasons = parts.filter((x) => x.v > 0.15).sort((a, b) => b.v - a.v).filter((x) => !seen.has(x.r.kind) && seen.add(x.r.kind)).slice(0, 3).map((x) => x.r);
     let cap = 98;
-    if (p?.func && p.func.toLowerCase() !== j.func.toLowerCase()) cap = Math.min(cap, CAP_OTHER_FUNC);
+    if (p?.funcs.length && !inArea) cap = Math.min(cap, CAP_OTHER_FUNC);
     if (p?.level && p.level !== j.level) cap = Math.min(cap, Math.abs(LEVELS.indexOf(p.level) - LEVELS.indexOf(j.level)) === 1 ? CAP_NEXT_LEVEL : CAP_FAR_LEVEL);
     return { total, reasons, pct: Math.min(cap, matchPct(total)) };
   }
 
   /** Ranked jobs with reasons. `explore` mixes in a few lower-ranked jobs so the deck keeps learning. */
   async rank(userId: string, limit: number, explore = false, min = 0) {
-    const [cands, p, { weights }] = await Promise.all([this.candidates(userId), this.profile(userId), this.learned(userId)]);
+    const p = await this.profile(userId);
+    const [cands, { weights }] = await Promise.all([this.candidates(userId, p), this.learned(userId)]);
     const all = cands.map((j) => ({ j, ...this.score(j, p, weights) })).sort((a, b) => b.pct - a.pct || b.total - a.total);
     // A minimum match (the Discover slider) keeps only roles at or above it, and turns exploring off.
     const scored = min > 0 ? all.filter((x) => x.pct >= min) : all;

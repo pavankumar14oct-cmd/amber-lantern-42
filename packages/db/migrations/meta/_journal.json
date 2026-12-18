@@ -29,6 +29,13 @@
       "when": 1796689298951,
       "tag": "0003_swipes_google",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797585929360,
+      "tag": "0004_seeker_funcs",
+      "breakpoints": true
     }
   ]
 }
