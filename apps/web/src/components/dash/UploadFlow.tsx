@@ -18,7 +18,8 @@ export function UploadFlow({ profile, hasCv, next }: { profile: Profile; hasCv: 
   const locale = useLocale(); const t = makeT(locale); const router = useRouter();
   const [step, setStep] = useState(0); const [file, setFile] = useState<string | null>(null); const [matches, setMatches] = useState<DeckJob[] | null>(null);
   async function finish() {
-    if (next) { router.push(next); return; }
+    // The side menu lives in the layout, which keeps its old numbers until it is asked again.
+    if (next) { router.push(next); router.refresh(); return; }
     setStep(2);
     setMatches((await get<DeckJob[]>('/me/recommendations?limit=3')).data ?? []);
   }
