@@ -15,7 +15,7 @@ export function Filters({ groups, selected, pk }: { groups: FacetGroup[]; select
   const t = makeT(useLocale()); const router = useRouter(); const path = usePathname(); const [, start] = useTransition();
   const [open, setOpen] = useState<Record<string, boolean>>({ level: true });
   const [mobile, setMobile] = useState(false);
-  // The design puts the mobile "Filters" button in the search bar; it signals this column with an event.
+  // On phones the "Filters" button sits above the results; it signals this column with an event.
   useEffect(() => { const f = () => setMobile(true); addEventListener('kc:filters', f); return () => removeEventListener('kc:filters', f); }, []);
   const push = (mut: (p: URLSearchParams) => void) => {
     const p = new URLSearchParams(location.search); mut(p); p.delete('page');
@@ -48,8 +48,14 @@ export function SearchBar({ q }: { q: string }) {
   const t = makeT(useLocale()); const router = useRouter(); const path = usePathname(); const [v, setV] = useState(q);
   return <form className="jsearch" id="js" role="search" onSubmit={(e) => { e.preventDefault(); const p = new URLSearchParams(location.search); v.trim() ? p.set('q', v.trim()) : p.delete('q'); p.delete('page'); router.push(`${path}${p.size ? `?${p}` : ''}`); }}>
     <div className="in"><Search /><input value={v} onChange={(e) => setV(e.target.value)} placeholder={t('Search by title, company, city or function')} aria-label={t('Search jobs')} /></div>
-    <button className="btn btn-g" type="submit">{t('Search')}</button><button type="button" className="btn btn-o mfilter" id="mf" onClick={() => dispatchEvent(new Event('kc:filters'))}>{t('Filters')}</button>
+    <button className="btn btn-g" type="submit">{t('Search')}</button>
   </form>;
+}
+
+/** Phones: opens the filter column as a sheet. It sits right above the results, next to the sort order. */
+export function FiltersButton() {
+  const t = makeT(useLocale());
+  return <button type="button" className="btn btn-o btn-sm mfilter" onClick={() => dispatchEvent(new Event('kc:filters'))}>{t('Filters')}</button>;
 }
 
 export function SortSelect({ value }: { value: string }) {

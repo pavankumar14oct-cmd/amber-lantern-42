@@ -445,3 +445,13 @@ input.kc-range:focus-visible,.mr-ctl input[type=range]:focus-visible{outline:2px
 .ph + .wrap{padding-top:48px}
 .ph + .wrap > :first-child{margin-top:0}
 .svgrid ~ .finder{margin-top:72px}
+
+/* Phones and tablets: iPhone Safari zooms into any field under 16px and stays zoomed, which cuts off fixed bars on the next page */
+@media (max-width:1080px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+/* Find Jobs below the desktop layout: results come first; the sign-up box moves under them and the locked slider goes */
+@media (max-width:1060px){
+  .ph + .jl-g{padding-top:20px}
+  .jl-guest{display:flex;flex-direction:column}
+  .jl-guest>.oneclick{order:1;margin:24px 0 0}
+  .jl-guest>.mf.lock{display:none}
+}

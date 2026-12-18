@@ -5,7 +5,7 @@ import { api, getMe, publicApi } from '@/lib/api.server';
 import { COUNTRY_LABEL, LEVEL_LABEL, TYPE_LABEL, type PublicJob } from '@/lib/format';
 import { makeT } from '@/lib/t';
 import { ListRow, titleOf } from '@/components/jobs';
-import { ApplyButton, Filters, MatchFilter, SearchBar, SortSelect, type FacetGroup } from '@/components/jobs-ui/JobsClient';
+import { ApplyButton, Filters, FiltersButton, MatchFilter, SearchBar, SortSelect, type FacetGroup } from '@/components/jobs-ui/JobsClient';
 import { Bolt, Ck } from '@/components/icons';
 
 export const metadata: Metadata = { title: 'Find jobs across the GCC', description: 'Roles at every level across the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait.' };
@@ -64,13 +64,13 @@ export default async function Jobs({ params, searchParams }: PageProps<'/[locale
     </div></section>
     <section className="wrap jl-g">
       <Filters groups={groups} selected={selected} pk={!!one('salaryMin')} />
-      <div>
+      <div className={seeker ? undefined : 'jl-guest'}>
         <div className="oneclick">
           {seeker ? <><span className="oc-ic"><Ck /></span><div><b>{t('One-click apply is on.')}</b><span>{t('Your CV, notice period and preferences are attached to every application automatically.')}</span></div><div className="oc-a"><Link href="/dashboard/profile" className="btn btn-o btn-sm">{t('Edit profile')}</Link></div></>
             : <><span className="oc-ic"><Bolt /></span><div><b>{t('Fill in your details once. Apply to any role in one click.')}</b><span>{t('Create a free profile with your CV, notice period and target markets, and every application after that takes a single tap.')}</span></div><div className="oc-a"><Link href="/sign-up" className="btn btn-g btn-sm">{t('Create free profile')}</Link><Link href="/sign-in" className="btn btn-o btn-sm">{t('Sign in')}</Link></div></>}
         </div>
         <MatchFilter value={minMatch} scores={matches?.scores ?? []} signedIn={seeker} />
-        <div className="lbar"><span className="res"><b className="num">{total}</b> {t('roles')}{q && !minMatch && <> {t('for')} “{q}”</>}{minMatch > 0 && <> {t('at')} {minMatch}%+ {t('match')}</>}</span><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>{!minMatch && <SortSelect value={sort} />}</div></div>
+        <div className="lbar"><span className="res"><b className="num">{total}</b> {t('roles')}{q && !minMatch && <> {t('for')} “{q}”</>}{minMatch > 0 && <> {t('at')} {minMatch}%+ {t('match')}</>}</span><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><FiltersButton />{!minMatch && <SortSelect value={sort} />}</div></div>
         <div className="chips-on">
           {chips.map(([k, v, label]) => <Link key={k + v} className="chip-x" href={without(k, v)} scroll={false}>{t(label)}<i>×</i></Link>)}
           {q && <Link className="chip-x" href={without('q')} scroll={false}>“{q}”<i>×</i></Link>}
