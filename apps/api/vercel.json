@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @kc/db build && pnpm --filter @kc/pipeline build && pnpm --filter @kc/api build && mkdir -p public",
+  "buildCommand": "pnpm --filter @kc/db build && pnpm --filter @kc/pipeline build && pnpm --filter @kc/api build && mkdir -p public && printf 'User-agent: *\\nDisallow: /\\n' > public/robots.txt",
   "outputDirectory": "public",
   "regions": ["bom1"],
   "functions": { "api/index.js": { "maxDuration": 300, "includeFiles": "../../packages/pipeline/config/**" } },
