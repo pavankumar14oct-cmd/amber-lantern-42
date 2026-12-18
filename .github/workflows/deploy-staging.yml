@@ -1,0 +1,62 @@
+name: deploy-staging
+# Manual for now. Switch to `push: { branches: [main] }` once staging is stable.
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+concurrency: { group: deploy-staging, cancel-in-progress: false }
+env:
+  AWS_REGION: me-central-1
+  TF_DIR: infra/staging
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_wrapper: false }
+      - name: Terraform init
+        working-directory: ${{ env.TF_DIR }}
+        run: |
+          printf '%s\n' "${{ vars.TF_BACKEND_HCL }}" > backend.hcl
+          terraform init -backend-config=backend.hcl
+      - name: Read outputs
+        id: tf
+        working-directory: ${{ env.TF_DIR }}
+        run: |
+          for k in ecr_api ecr_web cluster private_subnets app_security_group site_url; do echo "$k=$(terraform output -raw $k)" >> "$GITHUB_OUTPUT"; done
+      - uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push images
+        run: |
+          TAG=${GITHUB_SHA::12}
+          docker buildx build --target api -t ${{ steps.tf.outputs.ecr_api }}:$TAG --push .
+          docker buildx build --target web -t ${{ steps.tf.outputs.ecr_web }}:$TAG --push .
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Run database migrations
+        working-directory: ${{ env.TF_DIR }}
+        run: |
+          terraform apply -auto-approve -input=false -var image_tag=$TAG -target=aws_ecs_task_definition.migrate
+          TD=$(terraform output -raw migrate_task_definition 2>/dev/null || aws ecs list-task-definitions --family-prefix kc-staging-migrate --sort DESC --max-items 1 --query 'taskDefinitionArns[0]' --output text)
+          ARN=$(aws ecs run-task --cluster ${{ steps.tf.outputs.cluster }} --launch-type FARGATE --task-definition "$TD" \
+            --network-configuration "awsvpcConfiguration={subnets=[${{ steps.tf.outputs.private_subnets }}],securityGroups=[${{ steps.tf.outputs.app_security_group }}],assignPublicIp=DISABLED}" \
+            --query 'tasks[0].taskArn' --output text)
+          aws ecs wait tasks-stopped --cluster ${{ steps.tf.outputs.cluster }} --tasks "$ARN"
+          CODE=$(aws ecs describe-tasks --cluster ${{ steps.tf.outputs.cluster }} --tasks "$ARN" --query 'tasks[0].containers[0].exitCode' --output text)
+          echo "migrations exit code: $CODE"; test "$CODE" = "0"
+      - name: Roll out web, api and worker
+        working-directory: ${{ env.TF_DIR }}
+        run: |
+          terraform apply -auto-approve -input=false -var image_tag=$TAG
+          aws ecs wait services-stable --cluster ${{ steps.tf.outputs.cluster }} --services api web worker
+      - name: Smoke test
+        run: |
+          curl -fsS ${{ steps.tf.outputs.site_url }}/api/health
+          curl -fsS -o /dev/null ${{ steps.tf.outputs.site_url }}/jobs
+          curl -fsS -o /dev/null ${{ steps.tf.outputs.site_url }}/ar

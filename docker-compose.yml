@@ -1,0 +1,20 @@
+# Local development services. Production uses RDS, ElastiCache, S3 and SES in me-central-1.
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: kc, POSTGRES_PASSWORD: kc, POSTGRES_DB: kc }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  minio:
+    image: minio/minio
+    command: server /data --console-address :9001
+    environment: { MINIO_ROOT_USER: kc, MINIO_ROOT_PASSWORD: kc-secret-key }
+    ports: ["9000:9000", "9001:9001"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["1025:1025", "8025:8025"]
+volumes:
+  pgdata: {}

@@ -1,0 +1,33 @@
+{
+ "name": "Sandstone Commerce",
+ "jobs": [
+  {
+   "title": "Merchant Onboarding Specialist",
+   "shortcode": "AB12CD34EF",
+   "code": "",
+   "employment_type": "Full-time",
+   "telecommuting": false,
+   "department": "Operations",
+   "url": "https://apply.workable.com/sandstone/j/AB12CD34EF/",
+   "shortlink": "https://apply.workable.com/j/AB12CD34EF",
+   "application_url": "https://apply.workable.com/sandstone/j/AB12CD34EF/apply",
+   "published_on": "2026-11-26",
+   "created_at": "2026-11-25",
+   "country": "Saudi Arabia",
+   "city": "Jeddah",
+   "state": "Makkah",
+   "experience": "Entry level",
+   "locations": [
+    {
+     "country": "Saudi Arabia",
+     "countryCode": "SA",
+     "city": "Jeddah",
+     "region": "Makkah Province"
+    }
+   ],
+   "description": "<p>Help new online stores launch on our platform. You will guide merchants through setup, product listing and payments, and make sure their first month goes well.</p>",
+   "requirements": "<ul><li>Bachelor's degree</li><li>Fluent Arabic and English</li><li>0 to 2 years in customer-facing roles</li></ul>",
+   "benefits": "<p>Medical insurance, annual flights and a learning budget.</p>"
+  }
+ ]
+}

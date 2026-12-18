@@ -1,0 +1,258 @@
+{
+  "_help": "One entry per employer or portal. Workable/Greenhouse/Lever feeds are public feeds meant for job boards and are enabled; career pages and portals stay disabled until `npm run check -- <url>` passes and the client approves. See README.",
+  "sources": [
+    {
+      "id": "gh-careem",
+      "kind": "greenhouse",
+      "employer": "Careem",
+      "board": "careem",
+      "enabled": true,
+      "notes": "Found at job-boards.greenhouse.io/careem"
+    },
+    {
+      "id": "gh-propertyfinder",
+      "kind": "greenhouse",
+      "employer": "Property Finder",
+      "board": "propertyfinder",
+      "enabled": true,
+      "notes": "job-boards.greenhouse.io/propertyfinder"
+    },
+    {
+      "id": "gh-tamara",
+      "kind": "greenhouse",
+      "employer": "Tamara",
+      "board": "tamara",
+      "region": "eu",
+      "enabled": true,
+      "notes": "job-boards.eu.greenhouse.io/tamara"
+    },
+    {
+      "id": "gh-huspy",
+      "kind": "greenhouse",
+      "employer": "Huspy",
+      "board": "huspy",
+      "region": "eu",
+      "enabled": true,
+      "notes": "job-boards.eu.greenhouse.io/huspy"
+    },
+    {
+      "id": "gh-ziina",
+      "kind": "greenhouse",
+      "employer": "Ziina",
+      "board": "ziina",
+      "region": "eu",
+      "enabled": true,
+      "notes": "job-boards.eu.greenhouse.io/ziina"
+    },
+    {
+      "id": "lv-aldar",
+      "kind": "lever",
+      "employer": "Aldar Properties",
+      "board": "aldar",
+      "enabled": true,
+      "notes": "jobs.lever.co/aldar"
+    },
+    {
+      "id": "lv-rewaa",
+      "kind": "lever",
+      "employer": "Rewaa",
+      "board": "rewaatech",
+      "enabled": true,
+      "notes": "jobs.lever.co/rewaatech"
+    },
+    {
+      "id": "wk-foodics",
+      "kind": "workable",
+      "employer": "Foodics",
+      "board": "foodics",
+      "enabled": true,
+      "notes": "apply.workable.com/foodics"
+    },
+    {
+      "id": "wk-salla",
+      "kind": "workable",
+      "employer": "Salla",
+      "board": "salla",
+      "enabled": true,
+      "notes": "apply.workable.com/salla"
+    },
+    {
+      "id": "wk-bayutdubizzle",
+      "kind": "workable",
+      "employer": "Bayut & dubizzle",
+      "board": "bayutdubizzle",
+      "enabled": true,
+      "notes": "apply.workable.com/bayutdubizzle; also lists Pakistan roles, which the GCC filter rejects"
+    },
+    {
+      "id": "wk-kitopi",
+      "kind": "workable",
+      "employer": "Kitopi",
+      "board": "kitopi",
+      "enabled": true,
+      "notes": "apply.workable.com/kitopi"
+    },
+    {
+      "id": "wk-ninja",
+      "kind": "workable",
+      "employer": "Ninja",
+      "board": "ananinja",
+      "enabled": true,
+      "notes": "apply.workable.com/ananinja"
+    },
+    {
+      "id": "wk-nana",
+      "kind": "workable",
+      "employer": "Nana",
+      "board": "nana-grocery-direct",
+      "enabled": true,
+      "notes": "apply.workable.com/nana-grocery-direct"
+    },
+    {
+      "id": "cp-chalhoub",
+      "kind": "careerpage",
+      "employer": "Chalhoub Group",
+      "url": "https://careers.chalhoubgroup.com/jobs.rss",
+      "mode": "rss",
+      "enabled": false,
+      "notes": "Teamtailor site; jobs.rss is Teamtailor's standard feed"
+    },
+    {
+      "id": "cp-talabat",
+      "kind": "careerpage",
+      "employer": "talabat",
+      "url": "https://careers.deliveryhero.com/talabat-jobs",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Delivery Hero careers site, talabat section"
+    },
+    {
+      "id": "cp-emirates",
+      "kind": "careerpage",
+      "employer": "Emirates Group",
+      "url": "https://external.emiratesgroupcareers.com/en_US/careersmarketplace",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Large volume; may need render: true"
+    },
+    {
+      "id": "cp-adnoc",
+      "kind": "careerpage",
+      "employer": "ADNOC Group",
+      "url": "https://jobs.adnoc.ae/us/en",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Phenom site; job pages usually carry JSON-LD"
+    },
+    {
+      "id": "cp-emiratesnbd",
+      "kind": "careerpage",
+      "employer": "Emirates NBD",
+      "url": "https://emiratesnbd.talentera.com",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Talentera site"
+    },
+    {
+      "id": "cp-qatarairways",
+      "kind": "careerpage",
+      "employer": "Qatar Airways Group",
+      "url": "https://careers.qatarairways.com/global/SearchJobs",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Large volume; some roles are Qatari nationals only"
+    },
+    {
+      "id": "cp-alshaya",
+      "kind": "careerpage",
+      "employer": "Alshaya Group",
+      "url": "https://jobsearch.alshaya.com",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Kuwait-based retail group, roles across GCC"
+    },
+    {
+      "id": "cp-g42",
+      "kind": "careerpage",
+      "employer": "G42",
+      "url": "https://careers-g42.icims.com/jobs/search",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "iCIMS site"
+    },
+    {
+      "id": "cp-m42",
+      "kind": "careerpage",
+      "employer": "M42",
+      "url": "https://careers-m42.icims.com/jobs/search",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "iCIMS site (healthcare)"
+    },
+    {
+      "id": "cp-eand",
+      "kind": "careerpage",
+      "employer": "e& (etisalat)",
+      "url": "https://careers.etisalat.ae/",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Check where the job list actually lives"
+    },
+    {
+      "id": "cp-dpworld",
+      "kind": "careerpage",
+      "employer": "DP World",
+      "url": "https://www.dpworld.com/en/careers/vacancies",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Global; GCC filter keeps UAE/Saudi roles"
+    },
+    {
+      "id": "cp-alfuttaim",
+      "kind": "careerpage",
+      "employer": "Al-Futtaim Group",
+      "url": "https://www.alfuttaim.com/careers/",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Check where the job list actually lives"
+    },
+    {
+      "id": "cp-emaar",
+      "kind": "careerpage",
+      "employer": "Emaar",
+      "url": "https://www.emaar.com/en/careers",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Check where the job list actually lives"
+    },
+    {
+      "id": "cp-mubadala",
+      "kind": "careerpage",
+      "employer": "Mubadala",
+      "url": "https://www.mubadala.com/en/careers/professional",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Senior/leadership heavy"
+    },
+    {
+      "id": "cp-roshn",
+      "kind": "careerpage",
+      "employer": "ROSHN",
+      "url": "https://roshn.sa/en/careers",
+      "mode": "jsonld",
+      "enabled": false,
+      "notes": "Saudi giga-project developer"
+    },
+    {
+      "id": "gov-dubaicareers",
+      "kind": "govportal",
+      "employer": "Dubai Government (Dubai Careers)",
+      "url": "https://dubaicareers.ae",
+      "mode": "jsonld",
+      "defaultCountry": "AE",
+      "rateLimitMs": 5000,
+      "enabled": false,
+      "notes": "Dubai government jobs, open to expats too. Check terms and whether listings are public without login."
+    }
+  ]
+}

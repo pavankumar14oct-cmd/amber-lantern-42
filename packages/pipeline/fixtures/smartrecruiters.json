@@ -1,0 +1,27 @@
+{
+ "totalFound": 1,
+ "content": [
+  {
+   "id": "744000099",
+   "name": "Junior Data Analyst",
+   "releasedDate": "2026-11-27T09:00:00.000Z",
+   "location": {
+    "city": "Abu Dhabi",
+    "country": "ae",
+    "remote": false
+   },
+   "company": {
+    "name": "Oasis Analytics"
+   },
+   "typeOfEmployment": {
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "label": "Entry Level"
+   },
+   "function": {
+    "label": "Information Technology"
+   }
+  }
+ ]
+}

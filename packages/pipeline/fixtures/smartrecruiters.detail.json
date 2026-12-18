@@ -1,0 +1,20 @@
+{
+ "postingUrl": "https://jobs.smartrecruiters.com/OasisAnalytics/744000099",
+ "applyUrl": "https://jobs.smartrecruiters.com/OasisAnalytics/744000099?apply",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "About us",
+    "text": "<p>Oasis Analytics helps government and retail clients in Abu Dhabi make better decisions with data.</p>"
+   },
+   "jobDescription": {
+    "title": "The role",
+    "text": "<p>You will clean and analyse data, build dashboards in Power BI and present findings to clients. You will be trained by senior analysts and work on real projects from your first month.</p>"
+   },
+   "qualifications": {
+    "title": "You have",
+    "text": "<ul><li>A degree in statistics, economics, computer science or similar</li><li>SQL and Excel</li><li>Curiosity and attention to detail</li></ul>"
+   }
+  }
+ }
+}

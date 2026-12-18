@@ -1,0 +1,3 @@
+// Plays the opening animation once per browser session on the home page (from the approved design's intro.js).
+// Inlined in the root layout's <head> so it runs before the page paints; it does nothing off the home page.
+export const INTRO_JS = "(()=>{try{if(!/^\\/(ar)?\\/?$/.test(location.pathname))return;var d=document.documentElement;if(sessionStorage.getItem('kc-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('no-intro');return}sessionStorage.setItem('kc-intro','1');d.classList.add('intro-on');setTimeout(function(){d.classList.add('intro-out')},2000);setTimeout(function(){d.classList.add('intro-done')},3200);setTimeout(function(){d.classList.add('intro-settled')},6500)}catch(e){}})()";

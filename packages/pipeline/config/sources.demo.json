@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "id": "gh-falconridge",
+      "kind": "greenhouse",
+      "employer": "Falcon Ridge Logistics",
+      "board": "falconridge",
+      "enabled": true,
+      "fixture": "fixtures/greenhouse.json"
+    },
+    {
+      "id": "lv-pearlharbour",
+      "kind": "lever",
+      "employer": "Pearl Harbour Hospitality",
+      "board": "pearlharbour",
+      "enabled": true,
+      "fixture": "fixtures/lever.json"
+    },
+    {
+      "id": "sr-oasis",
+      "kind": "smartrecruiters",
+      "employer": "Oasis Analytics",
+      "board": "OasisAnalytics",
+      "enabled": true,
+      "confidential": true,
+      "fixture": "fixtures/smartrecruiters.json"
+    },
+    {
+      "id": "wd-gulfcrest",
+      "kind": "workday",
+      "employer": "Gulf Crest Energy",
+      "workday": {
+        "host": "gulfcrest.wd3.myworkdayjobs.com",
+        "tenant": "gulfcrest",
+        "site": "careers"
+      },
+      "enabled": true,
+      "fixture": "fixtures/workday.json"
+    },
+    {
+      "id": "wk-sandstone",
+      "kind": "workable",
+      "employer": "Sandstone Commerce",
+      "board": "sandstone",
+      "enabled": true,
+      "fixture": "fixtures/workable.json"
+    },
+    {
+      "id": "cp-falconridge",
+      "kind": "careerpage",
+      "employer": "Falcon Ridge Logistics",
+      "url": "https://falconridge.example/careers",
+      "mode": "jsonld",
+      "enabled": true,
+      "fixture": "fixtures/careerpage.html"
+    },
+    {
+      "id": "gov-sample",
+      "kind": "govportal",
+      "employer": "Government job portal (sample)",
+      "url": "https://jobs.gov.example/rss",
+      "mode": "rss",
+      "defaultCountry": "AE",
+      "enabled": true,
+      "fixture": "fixtures/govportal.rss"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+node_modules
+dist
+.next
+.env
+.env.*.local
+coverage
+*.db
+*.db-journal
+out/
+.turbo
+apps/api/.storage/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+infra/**/backend.hcl
+
+# Vercel
+.vercel

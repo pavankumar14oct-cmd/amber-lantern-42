@@ -1,0 +1,41 @@
+{
+  "name": "@kc/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Collects GCC job listings from employer ATS feeds, career pages and government portals, cleans them and publishes them to Khaleej Careers.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "KC_OFFLINE=1 KC_NOW=2026-12-01T09:00:00Z KC_SOURCES=config/sources.demo.json KC_DB=data/demo.db node --no-warnings src/cli.ts run",
+    "test": "node --no-warnings --test test/pipeline.test.ts",
+    "run": "node --no-warnings src/cli.ts run",
+    "schedule": "node --no-warnings src/cli.ts schedule",
+    "check": "node --no-warnings src/cli.ts check",
+    "stats": "node --no-warnings src/cli.ts stats",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "optionalDependencies": {
+    "bullmq": "^5.30.0",
+    "playwright": "^1.48.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "typescript": "^5.9"
+  }
+}

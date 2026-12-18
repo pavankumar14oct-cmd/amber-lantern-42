@@ -1,0 +1,41 @@
+{
+ "jobs": [
+  {
+   "id": 4011001,
+   "title": "Senior Software Engineer (Req 2231)",
+   "updated_at": "2026-11-20T08:00:00Z",
+   "first_published": "2026-11-18T08:00:00Z",
+   "location": {
+    "name": "Dubai, United Arab Emirates"
+   },
+   "absolute_url": "https://boards.greenhouse.io/falconridge/jobs/4011001",
+   "content": "&lt;p&gt;Falcon Ridge Logistics is building the routing platform behind same-day delivery across the GCC. You will design, build and run services that plan thousands of deliveries every hour.&lt;/p&gt;&lt;h3&gt;What you will do&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Own backend services in TypeScript and Go&lt;/li&gt;&lt;li&gt;Work with product and operations teams in Dubai and Riyadh&lt;/li&gt;&lt;li&gt;Mentor engineers and review designs&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;What you bring&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;6+ years building production systems&lt;/li&gt;&lt;li&gt;Experience with PostgreSQL, queues and cloud infrastructure&lt;/li&gt;&lt;li&gt;Clear written communication&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "metadata": [
+    {
+     "name": "Employment Type",
+     "value": "Full-time"
+    }
+   ]
+  },
+  {
+   "id": 4011003,
+   "title": "Marketing Manager",
+   "updated_at": "2026-11-25T08:00:00Z",
+   "location": {
+    "name": "London, United Kingdom"
+   },
+   "absolute_url": "https://boards.greenhouse.io/falconridge/jobs/4011003",
+   "content": "<p>Lead brand and growth marketing for our UK launch, working closely with sales and product. Lead brand and growth marketing for our UK launch, working closely with sales and product. Lead brand and growth marketing for our UK launch, working closely with sales and product. Lead brand and growth marketing for our UK launch, working closely with sales and product. </p>",
+   "departments": [
+    {
+     "name": "Marketing"
+    }
+   ]
+  }
+ ]
+}

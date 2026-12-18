@@ -1,0 +1,188 @@
+[
+ {
+  "id": "resume-writing",
+  "n": "Resume Writing",
+  "sub": "Positioned. Polished. Reviewed by recruiters who hire across the GCC.",
+  "card": "Recruiter compatible and ATS friendly. Reviewed by TA experts who hire across the GCC.",
+  "price": 199,
+  "body": [
+   "Your resume is often the first thing a recruiter sees, and it usually decides whether you move forward. With hundreds of applications for a single role, your CV has to clearly position you for the job you are targeting.",
+   "Each document is aligned to your target industry, built with the right keywords to pass applicant tracking systems, and reviewed by senior recruiters across the GCC and Middle East, so it matches real hiring expectations."
+  ],
+  "inc": [
+   "ATS-aligned keyword mapping for your target industry",
+   "Reviewed by senior recruiters across GCC & Middle East",
+   "Achievement-led structure based on real hiring patterns",
+   "Two rounds of refinement included"
+  ],
+  "proc": [
+   [
+    "Intake",
+    "Share your current CV and target roles"
+   ],
+   [
+    "Strategy call",
+    "30 minutes with your writer"
+   ],
+   [
+    "First draft",
+    "Delivered in 5 working days"
+   ],
+   [
+    "Refine",
+    "Two rounds of edits until it is right"
+   ]
+  ],
+  "best": "Anyone applying in the next 3 months",
+  "icon": "doc"
+ },
+ {
+  "id": "linkedin-optimization",
+  "n": "LinkedIn Optimization",
+  "sub": "A profile that surfaces in the right searches, at the right time.",
+  "card": "An SEO-led profile that surfaces in the right recruiter searches and positions you at the top.",
+  "price": 189,
+  "body": [
+   "LinkedIn is where GCC recruiters search first. This is a full repositioning of your profile, built on keyword mapping aligned to how recruiters in the region actually search.",
+   "We refine every section against recruiter search behaviour and ranking signals, so the right people find you before a role is ever advertised."
+  ],
+  "inc": [
+   "SEO-driven keyword & headline mapping",
+   "Aligned to LinkedIn's recruiter-search ranking signals",
+   "Repositioned summary, experience & skills sections",
+   "Built around current GCC hiring patterns"
+  ],
+  "proc": [
+   [
+    "Audit",
+    "We review your profile and visibility"
+   ],
+   [
+    "Keyword map",
+    "Terms recruiters use for your roles"
+   ],
+   [
+    "Rewrite",
+    "Headline, About, experience, skills"
+   ],
+   [
+    "Go live",
+    "We guide you through publishing"
+   ]
+  ],
+  "best": "Passive candidates who want to be found",
+  "icon": "li"
+ },
+ {
+  "id": "interview-preparation",
+  "n": "Interview Preparation",
+  "sub": "Walk into the room with a clear narrative and a stronger presence.",
+  "card": "Walk into the room with a clear narrative and a stronger presence.",
+  "price": 119,
+  "body": [
+   "Built for senior and leadership candidates. Structured sessions are modelled on real leadership-level hiring scenarios across the region.",
+   "We focus on positioning your impact, handling strategic and stakeholder questions, and walking in with a story the panel remembers."
+  ],
+  "inc": [
+   "Structured sessions modelled on real leadership interviews",
+   "Sharpened narrative around impact and decision-making",
+   "Strategies for handling stakeholder & board-level conversations",
+   "Personalised feedback and replay drills"
+  ],
+  "proc": [
+   [
+    "Brief",
+    "Tell us the role and the panel"
+   ],
+   [
+    "Narrative",
+    "Build your career story"
+   ],
+   [
+    "Mock sessions",
+    "Realistic panel simulations"
+   ],
+   [
+    "Feedback",
+    "Recorded replay with notes"
+   ]
+  ],
+  "best": "Candidates with an interview booked",
+  "icon": "mic"
+ },
+ {
+  "id": "career-navigator",
+  "n": "Career Navigator",
+  "sub": "Stop applying. Start being found by the right people.",
+  "card": "Stop applying. Start positioning yourself with the right connections and references.",
+  "price": 239,
+  "body": [
+   "The senior job market does not run on applications alone. The right opportunities surface through positioning, visibility and introductions. We position your profile across 80+ job portals and recruiter networks and connect you to decision-makers.",
+   "Through AI-driven application targeting and deliberate outreach, we place your profile in front of the people who drive hiring decisions across the GCC. Career Navigator is a positioning service, not a guarantee of placement."
+  ],
+  "inc": [
+   "Profile positioned across 80+ job portals & recruiter networks",
+   "Direct connections with decision-makers and headhunters",
+   "Access to hidden job market and confidential mandates",
+   "AI-driven application targeting, ~90% competition reduction"
+  ],
+  "proc": [
+   [
+    "Positioning",
+    "Profile and target list agreed"
+   ],
+   [
+    "Distribution",
+    "Placed across 80+ portals and networks"
+   ],
+   [
+    "Introductions",
+    "Decision-makers and headhunters"
+   ],
+   [
+    "Tracking",
+    "Weekly update on every lead"
+   ]
+  ],
+  "best": "Professionals ready to move in 3–6 months",
+  "icon": "nav"
+ },
+ {
+  "id": "leadership-aid",
+  "n": "Leadership Aid",
+  "sub": "An end-to-end positioning programme for senior & C-suite professionals.",
+  "card": "An end-to-end positioning programme for senior & C-suite professionals.",
+  "price": 1229,
+  "lead": true,
+  "body": [
+   "Leadership Aid is a full positioning programme, not a transactional service. It brings together resume strategy, LinkedIn optimisation, executive branding, Career Navigator and direct headhunter access.",
+   "You receive multiple resume versions and executive-level profile work aimed at senior search firms across the GCC and Middle East, with one advisor running the programme end to end."
+  ],
+  "inc": [
+   "Multiple resume versions across functions & geographies",
+   "Executive-level LinkedIn SEO optimization",
+   "Career Navigator + dedicated headhunter access",
+   "Personal brand & narrative positioning for hidden leadership roles"
+  ],
+  "proc": [
+   [
+    "Discovery",
+    "Confidential session with your advisor"
+   ],
+   [
+    "Positioning",
+    "Resumes, LinkedIn and narrative"
+   ],
+   [
+    "Access",
+    "Headhunter and decision-maker introductions"
+   ],
+   [
+    "Support",
+    "Through offer and negotiation"
+   ]
+  ],
+  "best": "Directors, VPs and C-suite",
+  "icon": "crown"
+ }
+]
