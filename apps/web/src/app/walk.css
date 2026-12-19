@@ -343,3 +343,13 @@
 [dir=rtl] .wt-menu>span{font-size:12.5px;white-space:nowrap}
 .wt-m .wt-toast{top:2px;bottom:auto;transform:translate(-50%,-10px)}
 .wt-m .wt-toast.in{transform:translate(-50%,0)}
+
+/* Phones: the steps are a stack, one per row, with the play button beside the first. Side by side the names ran into each other. */
+@media (max-width:700px){
+  .wt-ctl{grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+  .wt-pp{grid-row:1/span var(--n,5)}
+  .wt-ch{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding-top:10px}
+  .wt-ch b{font-size:15px}
+  .wt-ch span{display:block;font-size:13px;text-align:end;overflow-wrap:anywhere}
+  .wt-ch i{grid-column:1/-1;grid-row:2;height:2px;margin:10px 0 0}
+}
