@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: { default: 'Khaleej Careers | Jobs across the GCC', template: '%s | Khaleej Careers' },
   description: 'Find the right opportunities, not just job listings. Jobs at every level across the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait.',
   icons: { icon: '/images/logo-mark.svg' },
+  // Link previews (WhatsApp, LinkedIn, X...). Each page's own title and description are filled in by Next.
+  openGraph: { type: 'website', siteName: 'Khaleej Careers', url: './', images: [{ url: '/images/share-cover.jpg', width: 1200, height: 630, alt: 'Khaleej Careers. Find the right opportunities, not just job listings.' }] },
+  twitter: { card: 'summary_large_image', images: ['/images/share-cover.jpg'] },
 };
 export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }
 
